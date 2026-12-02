@@ -6,7 +6,7 @@ A C++ project that applies Object-Oriented Programming concepts to design and ma
 
 -Mariya Al-Habsi 
 
-
+-Ghaida AlSubhi
 
 
 
