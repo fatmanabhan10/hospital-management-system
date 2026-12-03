@@ -10,4 +10,5 @@ A C++ project that applies Object-Oriented Programming concepts to design and ma
 
 -Raneem AlSubhi
 
+-Seba Al Wahaibi 
 
