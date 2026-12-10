@@ -1,12 +1,16 @@
 #include "Patient.h"
 #include <iostream>
 using namespace std;
+#include "Patient.h"
+#include <iostream>
+using namespace std;
+
+// Person(name, age, id) initializes the inherited part of the object
 Patient::Patient(string name, int age, int id,
                  string diagnosis, string admissionDate)
-    : Person(name, age, id) {
-    this->diagnosis = diagnosis;
-    this->admissionDate = admissionDate;
-}
+    : Person(name, age, id),
+      diagnosis(diagnosis),
+      admissionDate(admissionDate) {}
 
 Patient::~Patient() {}
 
@@ -14,11 +18,13 @@ string Patient::getDiagnosis() const { return diagnosis; }
 string Patient::getAdmissionDate() const { return admissionDate; }
 void Patient::setDiagnosis(string diagnosis) { this->diagnosis = diagnosis; }
 
+// Returns true(1) or false(0) if the given name matches this patient's name
 bool Patient::verify(string name) const {
     return getName() == name;
 }
+// Shows all patient information (overrides the Person version)
 void Patient::displayInfo() const {
-    cout << "Patient ID: " << getId()
+    cout << "[Patient] ID: " << getId()
          << ", Name: " << getName()
          << ", Age: " << getAge()
          << ", Diagnosis: " << diagnosis
