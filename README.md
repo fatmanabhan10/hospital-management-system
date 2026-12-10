@@ -12,3 +12,4 @@ A C++ project that applies Object-Oriented Programming concepts to design and ma
 
 -Seba Al Wahaibi 
 
+Dina AL Mhahdouri 
