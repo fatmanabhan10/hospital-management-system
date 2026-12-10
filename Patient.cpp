@@ -1,9 +1,6 @@
 #include "Patient.h"
 #include <iostream>
 using namespace std;
-#include "Patient.h"
-#include <iostream>
-using namespace std;
 
 // Person(name, age, id) initializes the inherited part of the object
 Patient::Patient(string name, int age, int id,
@@ -24,7 +21,7 @@ bool Patient::verify(string name) const {
 }
 // Shows all patient information (overrides the Person version)
 void Patient::displayInfo() const {
-    cout << "[Patient] ID: " << getId()
+    cout << "Patient ID: " << getId()
          << ", Name: " << getName()
          << ", Age: " << getAge()
          << ", Diagnosis: " << diagnosis
