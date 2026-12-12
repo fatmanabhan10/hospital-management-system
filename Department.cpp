@@ -6,7 +6,7 @@ Department::Department(int departmentId, string name, int totalBeds)    // runs 
    occupiedBeds(0), doctorCount(0), nurseCount(0) {} // start with 0 patient , doctor and nurses
 Department::~Department(){}    //nothing to delete , empty: doctors , nurses...
 int Department::getDepartmentId() const{ return departmentId;}
-string Deparment::getName() const { return name;}
+string Depatment::getName() const { return name;}
 int Department::getTotalBeds() const { return totalBeds;}
 int Department::getOccupiedBeds() const { return occupiedBeds;}
 int Department::getDoctorCount() const { return doctorCount;}
