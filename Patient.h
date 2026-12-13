@@ -1,11 +1,14 @@
 #ifndef PATIENT_H
 #define PATIENT_H
+
 #include "Person.h"
 #include <string>
 using namespace std;
+
 //A patient in the hospital.
 //Inheritance: Patient is a Person, so it reuses name,age and id.
-class Patient : public Person {
+class Patient : 
+public Person {
 private:
     string diagnosis;
     string admissionDate;
