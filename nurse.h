@@ -1,5 +1,7 @@
 #ifndef NURSEH//if not defined we define
 #define NURSEH
+#include <string>
+using namespace std;
 #include "person.h"//bcs the class nurse inherits from Person
 class nurse:
 public person{
