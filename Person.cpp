@@ -1,15 +1,15 @@
 #include "Person.h"
 #include <iostream>
+
 using namespace std;
 //Constructor: sets the basic data using an initializer list
-Person::Person(string name, int age, int id)
+Person::person(string name, int age, int id)
     : name(name), age(age), id(id) {}
-Person::~Person() {}
-string Person::getName() const { return name; }
-int Person::getAge() const { return age; }
-int Person::getId() const { return id; }
+Person::~person() {}//run when onject is destroyed
+string person::getName() const { return name; }
+int person::getAge()const{return age;}
+int person::getId()const{return id;}
 //Prints the common information of any person
 void Person::displayInfo() const {
-    cout << "ID: " << id << ", Name: " << name
-         << ", Age: " << age << endl;
+    cout<<"ID: "<<id<<",Name:"<< name<<" ,Age:"<<age<<endl;
 }
