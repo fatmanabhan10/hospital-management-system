@@ -1,11 +1,12 @@
 #include "Doctor.h"
 #include <iostream>
 using namespace std;
-Doc::
+Doc:://the doc info
 Doc(string n,int a,int i,string s):Person(n,a,i),specialty(s),count(0){}
 
 string Doc::getSpecialty() const{
-  return specialty;}
+  return specialty;}//returning the specialty of the doc
+
 bool Doc::assignPatient(int id){
   for(int i=0;i<count;i++){
     if(patientIds[i]==id)
