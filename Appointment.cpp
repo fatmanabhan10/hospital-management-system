@@ -4,25 +4,24 @@ using namespace std;
 
 // constructor: saves the data using an initializer list
 // every new appointment starts as "Scheduled"
-Appointment::Appointment(int p,int d, string date) : patientid(p),doctorid(d) date(date), cancelled(false) 
+Appointment::Appointment(int p,int d, string date) :
+patientid(p),doctorid(d) date(date), cancelled(false) 
 
 
 // getters
-int Appointment::getpatientid() const { 
-    return patientid; }
-Doctor* Appointment::getDoctor() const { 
-    return doctorid; }
-string Appointment::getDate() const {
-    return date; }
-string Appointment::getdate() const {
-    return date; }
-
+int Appointment::getpatientid() const{ 
+    return patientid;}
+int Appointment::getdoctorid() const{ 
+    return doctorid;}
+string Appointment::getDate() const{
+    return date;}
+bool appointment::is cancelled() const{
+return cancelled;}
 
 
 // books the appointment
-void Appointment::book() {
-    status = "Scheduled";
-    cout << "Appointment " << id << " booked" << endl;
+void Appointment::cancel() {
+   cancelled=true;
 }
 
 // cancels the appointment
