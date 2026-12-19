@@ -6,14 +6,14 @@ Department::Department(int departmentId, string name, int totalBeds)    // runs 
    occupiedBeds(0), doctorCount(0), nurseCount(0) {} // start with 0 patient , doctor and nurses
 Department::~Department(){}    //nothing to delete , empty: doctors , nurses...
 int Department::getDepartmentId() const{ return departmentId;}
-string Depatment::getName() const { return name;}
+string Department::getName() const { return name;}
 int Department::getTotalBeds() const { return totalBeds;}
 int Department::getOccupiedBeds() const { return occupiedBeds;}
 int Department::getDoctorCount() const { return doctorCount;}
 int Department::getNurseCount() const { return nurseCount;}
 int Department::getAvailableBeds() const {    //return teh number of free beds
   return totalBeds - occupiedBeds; }   // free beds =total-occupied
-void Department::setName(string n ){     //change the number of beds
+void Department::setName(string n ){    //change the department name
   name=n;    // set a new name
 }
 void Department::setTotalBeds(int beds){    //change the number of beds  
@@ -29,7 +29,7 @@ void Department::addDoctor(Doctor* doctor){    //adds a doctor ( pointer to the 
 }
 void Department::addNurse(Nurse* nurse){
   nurseCount++;
-  cout<<"Nurse"<<nurse->getName()
+  cout<<"Nurse "<<nurse->getName()
     <<" added to "<<name<<"."<<endl;
 }
 
@@ -58,10 +58,10 @@ bool Department::hasFreeBeds() const{    //cheks if there is a free beds
   return occupiedBeds<totalBeds;    // true if occupied beds are less than all beds
 }
 void Department::displayInfo() const{    //print all department name
-  cout<<"Department ID:"<<departmentId<<" ,Name; "<< name<<endl;
+  cout<<"Department ID:"<<departmentId<<" ,Name: "<< name<<endl;
   cout<<"Doctors:"<<doctorCount<<",Nurses:"<<nurseCount<<endl;
   cout<<"Total beds:"<<totalBeds
-      <<"occupied:" << occupiedBeds
+      <<", occupied:" << occupiedBeds
       <<",Available:"<<getAvailableBeds() <<endl;
 
   if(hasFreeBeds())    // if there is a free beds
