@@ -25,8 +25,8 @@ int getpatientId() const;
 int getdocId() const;
 string getdate() const;
 bool incancelled()const;
-void cancel();               // cancels the appointment
-void displayInfo() const;    // prints the appointment info 
+void cancel();               // cancels the Appointment
+void displayInfo() const;    // prints the Appointment info 
 
     bool operator== (const Appointment& other) const;//oerator overloading:checks if two appointments are the same 
 };
