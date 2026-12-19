@@ -11,7 +11,10 @@ int getpatientid() const;
 double getcost() const;
 bool ispaid() const;
 void pay(double amount);
-bill operator
+bill operator+(const bill&other) const;
+void displayinfo() const;
+};
+#enlif 
 
 
 
