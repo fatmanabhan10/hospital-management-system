@@ -4,31 +4,31 @@
 using namespace std;
 
 // Appointment links a patient , a doctor and a date 
-// composition : an appintment has a patient and a doctor 
+// composition : an appointment has a patient and a doctor 
 
 class Appointment {
 private:
       // private data (encapsulation)
 int patientid;     
-int docid;
+int doctorid;
 string date;       
 string status;       // scheduled or cancelled 
 
 public:
 // constructor and destructor
-    Appointment(int p,int d, string date);
+    Appointment(int p,int d, string date);// p=patinedId , D=doctorId
     ~Appointment();
 
 // getters : return the private data
 
-int getpatientId() const;
-int getdocId() const;
-string getdate() const;
-bool incancelled()const;
+int getPatientId() const;
+int getDocId() const;
+string getDate() const;
+bool isCancelled()const;
 void cancel();               // cancels the Appointment
 void displayInfo() const;    // prints the Appointment info 
 
-    bool operator== (const Appointment& other) const;//oerator overloading:checks if two appointments are the same 
+    bool operator== (const Appointment& other) const;//operator overloading:checks if two appointments are the same 
 };
 
 #endif
