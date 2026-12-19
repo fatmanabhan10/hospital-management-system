@@ -4,8 +4,8 @@
 #include <string>
 using namespace std;
 
-// A patient in the hospital.
 // Inheritance: Patient is a Person, so it reuses name, age and id.
+// the patient adds its own data
 class Patient : public Person {
 private:
     string diagnosis;
@@ -18,7 +18,8 @@ public:
 
     string getDiagnosis() const;
     string getAdmissionDate() const;
-    void setDiagnosis(string diagnosis);
+    void setDiagnosis(string diagnosiss);
+    void setAdmisiionDate(string date);
 
     // Checks if an existing patient's name matches (used at registration)
     bool verify(string name) const;

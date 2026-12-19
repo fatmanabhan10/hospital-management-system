@@ -13,7 +13,8 @@ Patient::~Patient() {}
 
 string Patient::getDiagnosis() const { return diagnosis; }
 string Patient::getAdmissionDate() const { return admissionDate; }
-void Patient::setDiagnosis(string diagnosis) { this->diagnosis = diagnosis; }
+void Patient::setDiagnosis(string diagnosiss) { diagnosis = diagnosiss; }
+void Patient::setAdmisiionDate(string date) { admissionDate = date; }
 
 // Returns true(1) or false(0) if the given name matches this patient's name
 bool Patient::verify(string name) const {

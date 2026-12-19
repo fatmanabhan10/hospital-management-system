@@ -6,8 +6,8 @@ using namespace std;
 Person::Person(string name, int age, int id)
     : name(name), age(age), id(id) {}
 
-Person::~Person() {}
-
+Person::~Person() {}// Destructor runs automatically when the object is deleted
+// it is empty because Person does not use new
 string Person::getName() const { return name; }
 int Person::getAge() const { return age; }
 int Person::getId() const { return id; }

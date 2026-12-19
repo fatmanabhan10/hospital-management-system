@@ -1,4 +1,4 @@
-#ifndef PERSON_H
+#ifndef PERSON_H // include guards : it protect the file from being read twice
 #define PERSON_H
 #include <string>
 using namespace std;
@@ -16,7 +16,7 @@ public:
 
     // Virtual destructor: makes sure derived objects are deleted correctly
     virtual ~Person();
-
+    // const after getters: to read data and never change it
     string getName() const;
     int getAge() const;
     int getId() const;
