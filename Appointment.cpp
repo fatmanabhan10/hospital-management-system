@@ -1,30 +1,23 @@
 #include <iostream>             // to use cout 
 #include "Appointment.h"         // the Appointment  class 
-#include "HospitalException.h"   // our custom error class 
 using namespace std;
 
 // constructor: saves the data using an initializer list
 // every new appointment starts as "Scheduled"
-Appointment::Appointment(int id, Patient* patient, Doctor* doctor, string date)
-    : id(id), patient(patient), doctor(doctor), date(date), status("Scheduled") {
+Appointment::Appointment(int p,int d, string date) : patientid(p),doctorid(d) date(date), cancelled(false) 
 
-       // appointment must have a patient and a doctor
-    if (patient == nullptr || doctor == nullptr)
-        throw HospitalException("Appointment needs a patient and a doctor");
-}
-
-// destructor: empty because patient and doctor belong to the hospital
-Appointment::~Appointment() {}
 
 // getters
-int Appointment::getId() const { return id; }
-Patient* Appointment::getPatient() const { return patient; }
-Doctor* Appointment::getDoctor() const { return doctor; }
-string Appointment::getDate() const { return date; }
-string Appointment::getStatus() const { return status; }
+int Appointment::getpatientid() const { 
+    return patientid; }
+Doctor* Appointment::getDoctor() const { 
+    return doctorid; }
+string Appointment::getDate() const {
+    return date; }
+string Appointment::getdate() const {
+    return date; }
 
-// setter: "this->date" is the class variable, "date" is the parameter
-void Appointment::setDate(string date) { this->date = date; }
+
 
 // books the appointment
 void Appointment::book() {
