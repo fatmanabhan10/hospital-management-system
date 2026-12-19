@@ -54,5 +54,7 @@ void Appointment::displayInfo() const {
 bool Appointment::operator== (const Appointment& other) const {
     return patient->getId() == other.patient->getId() &&
            doctor->getId() == other.doctor->getId() &&
-           date == other.date;
+           date == other.date;&&
+status!="cancelled"&& other.status!="cancelled";
+
 }
