@@ -1,23 +1,23 @@
 #include <iostream>             // to use cout 
 #include "Appointment.h"  // the Appointment  class 
-#include "HospitalExcaption.h"
+#include "HospitalException.h"
 using namespace std;
 
 // constructor: saves the data using an initializer list
 // every new appointment starts as "Scheduled"
 Appointment::Appointment(int p,int d, string date) :
-patientid(p),doctorid(d) date(date), status("Scheduled"){} 
+patientid(p),doctorid(d) ,date(date), status("Scheduled"){} 
 
 Appointment::~Appointment(){} //destrructor
 
 // getters
-int Appointment::getPatientid() const{ 
+int Appointment::getPatientId() const{ 
     return patientid;}
 int Appointment::getDocId() const{ 
     return doctorid;}
 string Appointment::getDate() const{
     return date;}
-bool appointment::isCancelled() const{
+bool Appointment::isCancelled() const{
 return status=="Cancelled";}
 
 
@@ -26,21 +26,20 @@ void Appointment::cancel() {
  //if its already canceled:
     if (status == "Cancelled"){
         throw HospitalException("Appointment is already cancelled");}
-      cancelled=true;  
+      status="Cancelled";  
 }
 bool Appointment::operator== (const Appointment& other) const {
-    return patientId == other.patientid &&
-           doctorId == other.doctorid&&
+    return patientid == other.patientid &&
+           doctorid == other.doctorid&&
            date == other.date &&
-           !cancelled &&
-           !other.cancelled;
+           !isCancelled() &&
+           !other.isCancelled();
 }
 // prints the appointment info
-void Appointment::displayInfo() const {
-    // prints the appointment info
 void Appointment::displayInfo()const {
-    cout<<"Appointment ID: "<<id<<endl;
-    cout<<"Patient: "<<patient->getName()<<endl;
-    cout<<"Doctor: "<<doctor->getName()<<endl;
+
+    cout<<"Patient Id: "<<patient<<endl;
+    cout<<"Doctor Id: "<<doctor<<endl;
     cout<<"Date: "<<date<<endl;
     cout<<"Status:"<<status<<endl;
+}
