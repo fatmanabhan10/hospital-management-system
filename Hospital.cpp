@@ -66,7 +66,7 @@ void Hospital::checkDate(string date) const {
 void Hospital::addPatient(string name, int age, int id){
 
   //checks the patient's information
-  if (id <= 0 || age < 0 || age>130 || name.find_first_not_of("\t\r\n")==string::npos)
+  if (id <= 0 || age < 0 || age>130 || name.find_first_not_of(" \t\r\n")==string::npos)
     throw HospitalException("Check patient Id, name, and age");
 
   //prevents duplicate patient IDs
@@ -89,7 +89,7 @@ bool Hospital::verifyPatient(int id, string name) const {
 void Hospital::addDepartment(int id, string name, int totalBeds){
 
   //checks the department's information
-  if (id <= 0 || totalBeds < 0 || name.find_first_not_of("\t\r\n")==string::npos)
+  if (id <= 0 || totalBeds < 0 || name.find_first_not_of(" \t\r\n")==string::npos)
     throw HospitalException("Check department details");
 
   //prevents duplicate department IDs
@@ -99,7 +99,7 @@ void Hospital::addDepartment(int id, string name, int totalBeds){
   }
 
   //adds the new department to the vector
-  departments.push_back(Departments(id, name, totalBeds));
+  department.push_back(Departments(id, name, totalBeds));
 }
 //assign doctor to a department
 void Hospital::addDoctorToDepartment(Doctor* doctor, int departmentId) {
@@ -150,7 +150,7 @@ void Hospital::admitPatient(int patientId, int departmentId, string date){
   //check wether the patient already admitted
   for(size_t i=0; i < admissions.size(); i++){
     if (admissions[i].patientId==patientId)
-      throw HospitalException("Patient already assigned"); 
+      throw HospitalException("Patient already admitted");
   }
   //check wether there is an available bed
   if (!departments[d].hasFreeBeds())
@@ -177,10 +177,10 @@ void Hospital::dischargePatient(int patientId){
   //searches for the patient's current admission
   for (size_t i=0; i < admissions.size(); i++){
     if (admissions[i].patientId == patientId) {
-      int d = departmentIndex(admissions[i].departmentId);
+       int d = departmentIndex(admissions[i].departmentId);
 
       //discharges the patient and frees the bed
-      if (!departments[d].dischargePatient(&patients[p]))
+     if (!departments[d].dischargePatient(&patients[p]))
         throw HospitalException("Discharge was unsuccessful");
 
       //resets the patient's admission status
@@ -204,7 +204,7 @@ void Hospital::addMedicalRecord(int patientId, int appointmentId, string date, s
   checkDate(date);
 
   //checks the medical record's information
-  if (appointmentId <= 0 || costBaisa < 0 || costBaisa > 1000000000 || diagnosis.find_first_not_of("\t\r\n")==string::npos || treatment.find_first_not_of("\t\r\n")==string::npos)
+  if (appointmentId <= 0 || costBaisa < 0 || costBaisa > 1000000000 || diagnosis.find_first_not_of("\t\r\n")==string::npos || treatment.find_first_not_of(" \t\r\n")==string::npos)
     throw HospitalException("Check visit details and charge");
 
   //prevents creating two records for the same appointment
