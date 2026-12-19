@@ -1,5 +1,5 @@
 # Hospital Management System
-A C++ project that applies Object-Oriented Programming concepts to design and manage the hospital, using different classes:(Person,Patients,Doctors,Nurses,Appoitments,Bills,MedicalRecord,Departments,Hospital,HospitalException).
+A C++ project that applies Object-Oriented Programming concepts to design and manage the hospital, using different classes:(Person,Patients,Doctors,Nurses,Appointments,Bills,MedicalRecord,Departments,Hospital,HospitalException).
 
 # Team Members:
 -Fatma AlQarni
@@ -12,4 +12,4 @@ A C++ project that applies Object-Oriented Programming concepts to design and ma
 
 -Seba Al Wahaibi 
 
-Dina AL Mhahdouri 
+-Dina AL Mhahdouri 
