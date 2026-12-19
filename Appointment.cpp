@@ -1,21 +1,24 @@
 #include <iostream>             // to use cout 
-#include "Appointment.h"         // the Appointment  class 
+#include "Appointment.h"  // the Appointment  class 
+#include "HospitalExcaption.h"
 using namespace std;
 
 // constructor: saves the data using an initializer list
 // every new appointment starts as "Scheduled"
 Appointment::Appointment(int p,int d, string date) :
-patientid(p),doctorid(d) date(date), cancelled(false) 
+patientid(p),doctorid(d) date(date), status("Scheduled"){} 
+
+Appointment::~Appointment(){} //destrructor
 
 // getters
-int Appointment::getpatientid() const{ 
+int Appointment::getPatientid() const{ 
     return patientid;}
-int Appointment::getdoctorid() const{ 
+int Appointment::getDocId() const{ 
     return doctorid;}
 string Appointment::getDate() const{
     return date;}
-bool appointment::is cancelled() const{
-return cancelled;}
+bool appointment::isCancelled() const{
+return status=="Cancelled";}
 
 
 // cancels the appointment
