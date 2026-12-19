@@ -30,7 +30,7 @@ int Hospital::departmentIndex(int id) const{
 
 //validating dates
 
-void Hospital::checkDate(string code) const {
+void Hospital::checkDate(string date) const {
   //checks that the date follows YYYY-MM-DD
   if (date.size() != 10 || date[4] != '-'|| date[7] != '-')
     throw HospitalException("Use YYYY-MM-DD for the date");
@@ -99,7 +99,7 @@ void Hospital::addDepartment(int id, string name, int totalBeds){
   }
 
   //adds the new department to the vector
-  patients.push_back(Departments(id, name, totalBeds));
+  departments.push_back(Departments(id, name, totalBeds));
 }
 //assign doctor to a department
 void Hospital::addDoctorToDepartment(Doctor* doctor, int departmentId) {
@@ -164,7 +164,8 @@ void Hospital::admitPatient(int patientId, int departmentId, string date){
   patients[p].setAdmissionDate(date);
 
   //stores the patient's ID and the department ID
-  Admissions.push_back(admission);
+    Admission admission = {patientId, departmentId};
+  admissions.push_back(admission);
 }
 
 
@@ -176,10 +177,10 @@ void Hospital::dischargePatient(int patientId){
   //searches for the patient's current admission
   for (size_t i=0; i < admissions.size(); i++){
     if (admissions[i].patientId == patientId) {
-      int d = departmentIndex(admission[i].departmentId);
+      int d = departmentIndex(admissions[i].departmentId);
 
       //discharges the patient and frees the bed
-      if (!department[d].dischargePatient(&patients[p]))
+      if (!departments[d].dischargePatient(&patients[p]))
         throw HospitalException("Discharge was unsuccessful");
 
       //resets the patient's admission status
@@ -225,12 +226,12 @@ void Hospital::addMedicalRecord(int patientId, int appointmentId, string date, s
   PatientRecord entry = {patientId, record};
   medicalRecords.push_back(entry);
 //update the patient's latest diagnosis
-  patient[p].setDiagnosis(diagnosis);
+  patients[p].setDiagnosis(diagnosis);
 }
 
 
 //Retrieving a medical record
-const MedicalRecords & Hospital::getMedicalRecord(int patientId, int, appointmentId) const {
+const MedicalRecord & Hospital::getMedicalRecord(int patientId, int appointmentId) const {
 
   //checks that the patientb exists
   patientIndex(patientId);
