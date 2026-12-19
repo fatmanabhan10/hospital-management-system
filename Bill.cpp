@@ -5,7 +5,7 @@ using namespace std;
 
 // constructor: saves the data using an initializer list
 // every new bill starts as not paid
-Bill::Bill(int id,double cost) : patient(id),cost(cost), paid(false) {
+Bill::Bill(int id,double cost) : patientid(id),cost(cost), paid(false) {
 
       // cost can't be less than 0
     if (cost<0)
@@ -16,7 +16,7 @@ Bill::~Bill() {}
 
 // getters
 int Bill::getpatientid() const {
-    return id; }
+    return patientid; }
 double Bill::getCost() const {
     return cost; }
 bool Bill::isPaid() const {
@@ -25,7 +25,7 @@ bool Bill::isPaid() const {
 
 
 // pays the bill (exception handling for invalid payment)
-void Bill::pay(double amount {
+void Bill::pay(double amount) {
   // can't pay the same bill twice
     if (paid){
         throw HospitalException("Bill is already paid");}
@@ -35,15 +35,13 @@ void Bill::pay(double amount {
     paid = true;
     cout << "Payment done" << endl;
 }
-
-}
 // operator overloading: adds two bills and returns a new bill
 // example: 20 + 15 + 10 = 45
 Bill Bill::operator+(const Bill& other) const {
     if (patientid!=other.patientid){
         throw HospitalException("Different patients");}
     //the combined cost new bill 
-    return Bill(id, patient, appointment, "Total", cost + other.cost);
+    return Bill(patientid,cost + other.cost);
 }
 //display;
 void Bill::displayInfo() const{

@@ -4,7 +4,7 @@ using namespace std;
 
 //constructor: sends name, age and id to Person, and starts with 0 patients
 Doctor::Doctor(string n, int a, int i, string s):Person(n, a, i), specialty(s), count(0) {}
-
+Doctor::~Doctor(){}    //nothing to delete
 //returning the specialty of the doc
 string Doctor::getSpecialty() const{
   return specialty;}

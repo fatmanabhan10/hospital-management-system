@@ -11,6 +11,7 @@ private:
 
 public:
     Nurse(string name, int age, int id, string department, string shift);
+    ~Nurse(); //destructor
     string getDepartment() const;
     string getShift() const;
 

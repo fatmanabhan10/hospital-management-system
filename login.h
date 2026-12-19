@@ -2,11 +2,10 @@
 #define LOGIN_H
 #include <string>
 using namespace std;
-enum role{RECEPTIONIST=1,NURSE_ROLE,DOCTOR_ROLE,BILLING,ADMIN,PATIENT_ROLE,NO_ROLE };
-class Login{
+
+class Login {  // checks username + password
 public:
-Role authentication(string username,string password)const;
-string rolename((Role role)const;
+  string authenticate(string username, string password) const;    //returns role or None 
+
 };
 #endif
-
