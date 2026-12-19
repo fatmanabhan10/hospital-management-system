@@ -38,8 +38,8 @@ bool Appointment::operator== (const Appointment& other) const {
 // prints the appointment info
 void Appointment::displayInfo()const {
 
-    cout<<"Patient Id: "<<patient<<endl;
-    cout<<"Doctor Id: "<<doctor<<endl;
+    cout<<"Patient Id: "<<patientid<<endl;
+    cout<<"Doctor Id: "<<doctorid<<endl;
     cout<<"Date: "<<date<<endl;
     cout<<"Status:"<<status<<endl;
 }
