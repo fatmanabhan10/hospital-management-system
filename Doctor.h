@@ -11,7 +11,9 @@ private:
   int patientIds[100], count;   //array to store patient ids
 
 public:
+
   Doctor(string name, int age, int id, string specialty);
+  ~Doctor();
   string getSpecialty() const;        //present the doc specialty
   bool assignPatient(int id);        //assigning the patient to the doctor
   bool hasPatient(int id) const;     //checking if the patient is assigned to this doctor
