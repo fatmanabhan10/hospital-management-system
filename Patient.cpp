@@ -9,12 +9,15 @@ Patient::Patient(string name, int age, int id,
       diagnosis(diagnosis),
       admissionDate(admissionDate) {}
 
-Patient::~Patient() {}
+Patient::~Patient() {}  // destructor: nothing to delete
 
+// getters
 string Patient::getDiagnosis() const { return diagnosis; }
 string Patient::getAdmissionDate() const { return admissionDate; }
-void Patient::setDiagnosis(string diagnosiss) { diagnosis = diagnosiss; }
-void Patient::setAdmisiionDate(string date) { admissionDate = date; }
+
+//setters
+void Patient::setDiagnosis(string newDiagnosis) { diagnosis = newDiagnosis; }
+void Patient::setAdmissionDate(string date) { admissionDate = date; }
 
 // Returns true(1) or false(0) if the given name matches this patient's name
 bool Patient::verify(string name) const {

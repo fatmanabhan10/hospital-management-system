@@ -1,0 +1,25 @@
+#ifndef NURSE_H //if not defined we define
+#define NURSE_H
+#include <string>
+#include "Person.h" //bcs the class Nurse inherits from Person
+using namespace std;
+
+class Nurse : public Person {
+private:
+//private bcs we can't access this info from outside the class
+    string department, shift;
+
+public:
+    Nurse(string name, int age, int id, string department, string shift);
+    string getDepartment() const;
+    string getShift() const;
+
+ //overrides the virtual function inherited from Person
+//bcs the nurse displays name, age, id, department and shift
+    void displayInfo() const override;
+};
+#endif
+
+
+
+
