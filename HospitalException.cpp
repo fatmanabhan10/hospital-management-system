@@ -3,4 +3,4 @@
 HospitalException::HospitalException(string message) 
 : runtime_error (message){}
 //empty because the parent class handles the cleanup
-HospitalException::~Hospitalexception(){}
+HospitalException::~HospitalException(){}
