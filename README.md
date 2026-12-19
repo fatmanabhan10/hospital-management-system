@@ -21,13 +21,13 @@ A console-based C++ project that applies Object-Oriented Programming concepts to
 
 # Classes
 ##login
-fixed usernames and password for authentication purposes:
-reception / rec123
-nurse / nurse123
-doctor / doc123
-billing / bill123
-admin / admin123
-patient / patient123
+-fixed usernames and password for authentication purposes:
+-reception / rec123
+-nurse / nurse123
+-doctor / doc123
+-billing / bill123
+-admin / admin123
+-patient / patient123
 
 ## Person
 - Base class for Patient, Doctor and Nurse
