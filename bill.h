@@ -14,7 +14,7 @@ void pay(double amount);
 bill operator+(const bill&other) const;
 void displayinfo() const;
 };
-#enlif 
+#endif
 
 
 
