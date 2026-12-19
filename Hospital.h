@@ -3,6 +3,8 @@
 #include<vector>
 #include<string>
 #include "Patient.h"
+#include "Doctor.h"
+#include "Nurse.h"
 #include "Department.h"
 #include "MedicalRecord.h"
 #include "HospitalException.h"
@@ -28,11 +30,11 @@ class Hospital{
     vector<Admission> admissions;
 
     //stores the addresses of existing doctors and nurses without owning them
-    vector<Doctor*> assignedDoctors;
-    vector<Nurse*> assignedNurses;
-    int patientIndex(int id) const;
-    int departmentIndex(int id) const;
-    void checkDate(string date) const;
+    vector<Doctor*> assignedDoctors;    
+    vector<Nurse*> assignedNurses;      
+    int patientIndex(int id) const;       //finds the patient's position by ID
+    int departmentIndex(int id) const;    //finds the department's position by ID
+    void checkDate(string date) const;   //checks that the date is valid (YYYY-MM-DD)
 
   public:
     Hospital();
@@ -42,7 +44,7 @@ class Hospital{
     void addDepartment(int id, string name, int totalBeds);
     void addDoctorToDepartment(Doctor* doctor, int departmentId);
     void addNurseToDepartment(Nurse* nurse, int departmentId);
-    void admitPatient(int patientId, int department, string date);
+    void admitPatient(int patientId, int departmentId, string date);
     void dischargePatient(int patientId);
     void addMedicalRecord (int patientId, int appointmentId, string date, string diagnosis, string treatment, string notes, int costBaisa);
     const MedicalRecord & getMedicalRecord (int patientId, int appointmentId) const;
