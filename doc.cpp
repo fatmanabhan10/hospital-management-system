@@ -18,9 +18,11 @@ bool Doc::assignPatient(int id){
     patientIds[count++]=id;
     return true;}
     
-void Doc::displayInfo() const{
+void Doc::
+displayInfo() const{
   Person::displayInfo();cout<<"Specialty:"<<specialty<<", Patients:"<<count<<endl;}
 
-bool Doc:;haspatient(int id) const{
+bool Doc::
+haspatient(int id) const{
   for(int i=0;i<count;i++)
     if(patientIds[i]==id)return true;return false;}
