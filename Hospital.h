@@ -47,6 +47,7 @@ public:
   void addDepartment(int id, string name, int totalBeds);
   void addDoctorToDepartment(Doctor* doctor, int departmentId);
   void addNurseToDepartment(Nurse* nurse, int departmentId);
+  void dischargePatient(int patientId);
   void admitPatient( int patientId, int departmentId, string date);
   void addMedicalRecord(int patientId, int appointmentId, string date, string diagnosis, string treatment, string notes, int costBaisa);
   MedicalRecord getMedicalRecord(int patientId, int appointmentId) const;
