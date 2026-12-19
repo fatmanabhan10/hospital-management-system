@@ -16,7 +16,6 @@ Hospital::~Hospital() {
 }
 
 
-//---------- utility functions ----------
 
 //finds the patient's position by id
 int Hospital::patientIndex(int id) const {
@@ -68,7 +67,6 @@ void Hospital::checkDate(string date) const {
 }
 
 
-//---------- patients ----------
 
 void Hospital::addPatient(string name, int age, int id) {
   //checks the patient's info
@@ -95,7 +93,6 @@ bool Hospital::verifyPatient(int id, string name) const {
 }
 
 
-//---------- departments, doctors and nurses ----------
 
 void Hospital::addDepartment(int id, string name, int totalBeds) {
   //checks the department's info
@@ -115,7 +112,6 @@ void Hospital::addDepartment(int id, string name, int totalBeds) {
   departmentCount++;
 }
 
-//assigns a doctor to a department
 void Hospital::addDoctorToDepartment(Doctor* doctor, int departmentId) {
   //pointer must not be empty
   if (doctor == NULL)
@@ -156,8 +152,6 @@ void Hospital::addNurseToDepartment(Nurse* nurse, int departmentId) {
   nurseCount++;
 }
 
-
-//---------- admission and discharge ----------
 
 //admits a patient to a department
 void Hospital::admitPatient(int patientId, int departmentId, string date) {
@@ -212,7 +206,6 @@ void Hospital::dischargePatient(int patientId) {
 }
 
 
-//---------- medical records ----------
 
 //saves one medical record
 void Hospital::addMedicalRecord(int patientId, int appointmentId, string date, string diagnosis, string treatment, string notes, int costBaisa) {
@@ -258,7 +251,6 @@ MedicalRecord Hospital::getMedicalRecord(int patientId, int appointmentId) const
 }
 
 
-//---------- showing the data ----------
 
 //shows all patients
 void Hospital::showPatients() const {
