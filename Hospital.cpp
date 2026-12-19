@@ -1,193 +1,210 @@
-//setup and ID searches
-
 #include "Hospital.h"
-#include<iostream>
-#include<cctype>
+#include <iostream>
 using namespace std;
 
-//the vectors strat empty automatically
-Hospital::Hospital() {}
-Hospital::~Hospital() {}
+//constructor: all lists start empty
+Hospital::Hospital()
+  : patientCount(0), departmentCount(0), recordCount(0),
+    admissionCount(0), doctorCount(0), nurseCount(0) {}
 
-//searches for the patient's id and returns its position
-int Hospital::patientIndex(int id) const{
-  for (size_t i=0; i < patients.size(); i++){
-    if (patients[i].getId()==id)
-      return static_cast<int>(i);
+//destructor: every new needs a delete
+Hospital::~Hospital() {
+  for (int i = 0; i < patientCount; i++)
+    delete patients[i];
+  for (int i = 0; i < departmentCount; i++)
+    delete departments[i];
+}
+
+
+//---------- utility functions ----------
+
+//finds the patient's position by id
+int Hospital::patientIndex(int id) const {
+  for (int i = 0; i < patientCount; i++) {
+    if (patients[i]->getId() == id)
+      return i;
   }
   throw HospitalException("Patient not found");
 }
 
-//searches for the department's id and returns its position
-int Hospital::departmentIndex(int id) const{
-  for (size_t i=0; i < departments.size(); i++){
-    if (departments[i].getDepartmentId()==id)
-      return static_cast<int>(i);
+//finds the department's position by id
+int Hospital::departmentIndex(int id) const {
+  for (int i = 0; i < departmentCount; i++) {
+    if (departments[i]->getDepartmentId() == id)
+      return i;
   }
   throw HospitalException("Department not found");
 }
 
-
-//validating dates
-
+//checks the date is YYYY-MM-DD
 void Hospital::checkDate(string date) const {
-  //checks that the date follows YYYY-MM-DD
-  if (date.size() != 10 || date[4] != '-'|| date[7] != '-')
+  //10 characters and '-' in place 4 and 7
+  if (date.length() != 10 || date[4] != '-' || date[7] != '-')
     throw HospitalException("Use YYYY-MM-DD for the date");
 
-  //checks that all characters except the hyphens are digits
-  for (size_t i=0; i < date.size(); i++){
-    if (i != 4 && i != 7 && !isdigit(static_cast<unsigned char>(date[i]))) 
-      throw HospitalException("Invalid date digits");  
+  //other characters must be digits ('0' to '9')
+  for (int i = 0; i < 10; i++) {
+    if (i != 4 && i != 7 && (date[i] < '0' || date[i] > '9'))
+      throw HospitalException("Invalid date digits");
   }
 
-  //separates the year, month and day
-  int year = stoi(date.substr(0,4));
-  int month = stoi(date.substr(5,2));
-  int day = stoi(date.substr(8,2));
+  //char - '0' gives the digit as a number
+  int year = (date[0]-'0')*1000 + (date[1]-'0')*100 + (date[2]-'0')*10 + (date[3]-'0');
+  int month = (date[5]-'0')*10 + (date[6]-'0');
+  int day = (date[8]-'0')*10 + (date[9]-'0');
 
-  //stores the number of days in each month
-  int days[]= {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-  if (year<1900 || month < 1 || month > 12)
-    throw HospitalException("Invalid year or month"); 
+  //days in each month
+  int days[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+  if (year < 1900 || month < 1 || month > 12)
+    throw HospitalException("Invalid year or month");
 
   //February has 29 days in a leap year
-  if (year % 400 == 0 || (year%4 == 0 && year%100 != 0))
+  if (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0))
     days[1] = 29;
 
-  //checks whether the day exicts in that month
+  //the day must exist in that month
   if (day < 1 || day > days[month-1])
-    throw HospitalException("Invalid calender day");
+    throw HospitalException("Invalid calendar day");
 }
 
 
-//patient registration
+//---------- patients ----------
 
-void Hospital::addPatient(string name, int age, int id){
-
-  //checks the patient's information
-  if (id <= 0 || age < 0 || age>130 || name.find_first_not_of(" \t\r\n")==string::npos)
+void Hospital::addPatient(string name, int age, int id) {
+  //checks the patient's info
+  if (id <= 0 || age < 0 || age > 130 || name == "")
     throw HospitalException("Check patient Id, name, and age");
 
-  //prevents duplicate patient IDs
-  for (size_t i=0; i < patients.size(); i++){
-    if (patients[i].getId()==id)
+  //no duplicate IDs
+  for (int i = 0; i < patientCount; i++) {
+    if (patients[i]->getId() == id)
       throw HospitalException("Patient ID already exists");
   }
 
-  //adds the new patient to the vector
-  patients.push_back(Patient(name, age, id));
+  if (patientCount == MAX)
+    throw HospitalException("Patient list is full");
+
+  //new creates the patient, the array keeps its address
+  patients[patientCount] = new Patient(name, age, id, "pending", "not admitted");
+  patientCount++;
 }
-//check wether the patient's ID and name match
+
+//true if the ID and name match
 bool Hospital::verifyPatient(int id, string name) const {
-  return patients[patientIndex(id)].verify(name);
+  return patients[patientIndex(id)]->verify(name);
 }
 
 
-//departments and doctors
+//---------- departments, doctors and nurses ----------
 
-void Hospital::addDepartment(int id, string name, int totalBeds){
-
-  //checks the department's information
-  if (id <= 0 || totalBeds < 0 || name.find_first_not_of(" \t\r\n")==string::npos)
+void Hospital::addDepartment(int id, string name, int totalBeds) {
+  //checks the department's info
+  if (id <= 0 || totalBeds < 0 || name == "")
     throw HospitalException("Check department details");
 
-  //prevents duplicate department IDs
-  for (size_t i=0; i < departments.size(); i++){
-    if (departments[i].getDepartmentId()==id)
+  //no duplicate IDs
+  for (int i = 0; i < departmentCount; i++) {
+    if (departments[i]->getDepartmentId() == id)
       throw HospitalException("Department ID already exists");
   }
 
-  //adds the new department to the vector
-  department.push_back(Departments(id, name, totalBeds));
+  if (departmentCount == MAX)
+    throw HospitalException("Department list is full");
+
+  departments[departmentCount] = new Department(id, name, totalBeds);
+  departmentCount++;
 }
-//assign doctor to a department
+
+//assigns a doctor to a department
 void Hospital::addDoctorToDepartment(Doctor* doctor, int departmentId) {
-  //checks that the doctor pointer is not empty
-  if (doctor==nullptr)
+  //pointer must not be empty
+  if (doctor == NULL)
     throw HospitalException("Doctor is missing");
   int d = departmentIndex(departmentId);
 
-  //prevents assigning the same doctor twice
-  for (size_t i=0; i < assignedDoctors.size(); i++){
+  //same doctor can't be added twice
+  for (int i = 0; i < doctorCount; i++) {
     if (assignedDoctors[i] == doctor)
-      throw HospitalException("Doctor already assigned");  
+      throw HospitalException("Doctor already assigned");
   }
-  departments[d].addDoctor(doctor);
-  assignedDoctors.push_back(doctor);
+
+  if (doctorCount == MAX)
+    throw HospitalException("Doctor list is full");
+
+  departments[d]->addDoctor(doctor);
+  assignedDoctors[doctorCount] = doctor;
+  doctorCount++;
 }
 
-
-//Nurses and admission
-
-//assign a nurse to a department
+//assigns a nurse to a department
 void Hospital::addNurseToDepartment(Nurse* nurse, int departmentId) {
-  
-  //checks that the nurse pointer is not empty
-  if (nurse==nullptr)
+  if (nurse == NULL)
     throw HospitalException("Nurse is missing");
   int d = departmentIndex(departmentId);
 
-  //prevents assigning the same nurse twice
-  for (size_t i=0; i < assignedNurses.size(); i++){
+  //same nurse can't be added twice
+  for (int i = 0; i < nurseCount; i++) {
     if (assignedNurses[i] == nurse)
-      throw HospitalException("Nurse already assigned");  
+      throw HospitalException("Nurse already assigned");
   }
-  departments[d].addNurse(nurse);
-  assignedNurses.push_back(nurse);
+
+  if (nurseCount == MAX)
+    throw HospitalException("Nurse list is full");
+
+  departments[d]->addNurse(nurse);
+  assignedNurses[nurseCount] = nurse;
+  nurseCount++;
 }
 
 
-//admits patient to a department
-void Hospital::admitPatient(int patientId, int departmentId, string date){
-  
-  //finds the patient and department
+//---------- admission and discharge ----------
+
+//admits a patient to a department
+void Hospital::admitPatient(int patientId, int departmentId, string date) {
   int p = patientIndex(patientId);
   int d = departmentIndex(departmentId);
-
   checkDate(date);
 
-  //check wether the patient already admitted
-  for(size_t i=0; i < admissions.size(); i++){
-    if (admissions[i].patientId==patientId)
+  //patient can't be admitted twice
+  for (int i = 0; i < admissionCount; i++) {
+    if (admissions[i].patientId == patientId)
       throw HospitalException("Patient already admitted");
   }
-  //check wether there is an available bed
-  if (!departments[d].hasFreeBeds())
-    throw HospitalException("Department is full"); 
 
-  //passes the patient's address to the department 
-  if (!departments[d].admitPatient(&patients[p]))
+  //needs a free bed
+  if (!departments[d]->hasFreeBeds())
+    throw HospitalException("Department is full");
+
+  //gives the patient's address to the department
+  if (!departments[d]->admitPatient(patients[p]))
     throw HospitalException("Admission was unsuccessful");
 
-  //updates the patient's admission date
-  patients[p].setAdmissionDate(date);
+  patients[p]->setAdmissionDate(date);
 
-  //stores the patient's ID and the department ID
-    Admission admission = {patientId, departmentId};
-  admissions.push_back(admission);
+  //saves patient ID + department ID
+  admissions[admissionCount].patientId = patientId;
+  admissions[admissionCount].departmentId = departmentId;
+  admissionCount++;
 }
 
-
-//discharging a patient
-
-void Hospital::dischargePatient(int patientId){
+//discharges a patient and frees the bed
+void Hospital::dischargePatient(int patientId) {
   int p = patientIndex(patientId);
 
-  //searches for the patient's current admission
-  for (size_t i=0; i < admissions.size(); i++){
+  //searches for the patient's admission
+  for (int i = 0; i < admissionCount; i++) {
     if (admissions[i].patientId == patientId) {
-       int d = departmentIndex(admissions[i].departmentId);
+      int d = departmentIndex(admissions[i].departmentId);
 
-      //discharges the patient and frees the bed
-     if (!departments[d].dischargePatient(&patients[p]))
+      if (!departments[d]->dischargePatient(patients[p]))
         throw HospitalException("Discharge was unsuccessful");
 
-      //resets the patient's admission status
-      patients[p].setAdmissionDate("not admitted");
+      patients[p]->setAdmissionDate("not admitted");
 
-      //removes the admission from the vector
-      admissions.erase(admissions.begin() + i);
+      //removes it: shift the rest one place left
+      for (int j = i; j < admissionCount - 1; j++)
+        admissions[j] = admissions[j + 1];
+      admissionCount--;
       return;
     }
   }
@@ -195,92 +212,80 @@ void Hospital::dischargePatient(int patientId){
 }
 
 
-//saving one medical record
+//---------- medical records ----------
 
-void Hospital::addMedicalRecord(int patientId, int appointmentId, string date, string diagnosis, string treatment, string notes, int costBaisa){
-
-  //finds the patient and checks the date
+//saves one medical record
+void Hospital::addMedicalRecord(int patientId, int appointmentId, string date, string diagnosis, string treatment, string notes, int costBaisa) {
   int p = patientIndex(patientId);
   checkDate(date);
 
-  //checks the medical record's information
-  if (appointmentId <= 0 || costBaisa < 0 || costBaisa > 1000000000 || diagnosis.find_first_not_of("\t\r\n")==string::npos || treatment.find_first_not_of(" \t\r\n")==string::npos)
+  //checks the record's info
+  if (appointmentId <= 0 || costBaisa < 0 || diagnosis == "" || treatment == "")
     throw HospitalException("Check visit details and charge");
 
-  //prevents creating two records for the same appointment
-  for (size_t i=0; i < medicalRecords.size(); i++){
+  //one record for each appointment
+  for (int i = 0; i < recordCount; i++) {
     if (medicalRecords[i].record.getAppointmentId() == appointmentId)
       throw HospitalException("Appointment already has a record");
   }
-  
-//creates a medical record and fill it using setters
-  MedicalRecord record;
-  record.setAppointmentId(appointmentId);
-  record.setDate(date);
-  record.setDiagnosis(diagnosis);
-  record.setTreatment(treatment);
-  record.setNotes(notes);
-  record.setCostBaisa(costBaisa);
 
-//connects the patient's ID to the medical record
-  PatientRecord entry = {patientId, record};
-  medicalRecords.push_back(entry);
-//update the patient's latest diagnosis
-  patients[p].setDiagnosis(diagnosis);
+  if (recordCount == MAX)
+    throw HospitalException("Record list is full");
+
+  //fills the record using setters
+  medicalRecords[recordCount].patientId = patientId;
+  medicalRecords[recordCount].record.setAppointmentId(appointmentId);
+  medicalRecords[recordCount].record.setDate(date);
+  medicalRecords[recordCount].record.setDiagnosis(diagnosis);
+  medicalRecords[recordCount].record.setTreatment(treatment);
+  medicalRecords[recordCount].record.setNotes(notes);
+  medicalRecords[recordCount].record.setCostBaisa(costBaisa);
+  recordCount++;
+
+  //updates the patient's latest diagnosis
+  patients[p]->setDiagnosis(diagnosis);
 }
 
+//returns a copy of one medical record
+MedicalRecord Hospital::getMedicalRecord(int patientId, int appointmentId) const {
+  patientIndex(patientId);   //checks the patient exists
 
-//Retrieving a medical record
-const MedicalRecord & Hospital::getMedicalRecord(int patientId, int appointmentId) const {
-
-  //checks that the patientb exists
-  patientIndex(patientId);
-
-  //searches for a record matching both IDs
-  for (size_t i=0; i < medicalRecords.size(); i++){
-    if (medicalRecords[i].patientId == patientId && medicalRecords[i].record.getAppointmentId()==appointmentId)
+  for (int i = 0; i < recordCount; i++) {
+    if (medicalRecords[i].patientId == patientId && medicalRecords[i].record.getAppointmentId() == appointmentId)
       return medicalRecords[i].record;
   }
   throw HospitalException("Medical record not found");
 }
 
 
-//showing the stored data
+//---------- showing the data ----------
 
-//display all the registered patients
+//shows all patients
 void Hospital::showPatients() const {
-  if (patients.empty())
-    cout << "No patients registered\n";
-  for (size_t i=0; i < patients.size(); i++)
-    patients[i].displayInfo();
+  if (patientCount == 0)
+    cout << "No patients registered" << endl;
+  for (int i = 0; i < patientCount; i++)
+    patients[i]->displayInfo();
 }
 
-//display all departments
+//shows all departments
 void Hospital::showDepartments() const {
-  if (departments.empty())
-    cout << "No departments registered\n";
-  for (size_t i=0; i < departments.size(); i++)
-    departments[i].displayInfo();
+  if (departmentCount == 0)
+    cout << "No departments registered" << endl;
+  for (int i = 0; i < departmentCount; i++)
+    departments[i]->displayInfo();
 }
 
-//display all medical records belonging to one patient
+//shows all records of one patient
 void Hospital::showMedicalRecords(int patientId) const {
   patientIndex(patientId);
   bool found = false;
-  for (size_t i=0; i < medicalRecords.size(); i++){
+  for (int i = 0; i < recordCount; i++) {
     if (medicalRecords[i].patientId == patientId) {
       medicalRecords[i].record.display();
       found = true;
     }
   }
-    if (!found)
-      cout << "No medical records for this patient\n";
+  if (!found)
+    cout << "No medical records for this patient" << endl;
 }
-
-
-
-
-
-
-
-
