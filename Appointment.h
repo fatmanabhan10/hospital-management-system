@@ -1,6 +1,5 @@
 #ifndef APPOINTMENT_H // stops this file from being included twice 
 #define APPOINTMENT_H
-
 #include <string>
 #include "Patient.h" // appointment needs a patient
 #include "Doctor.h"  // appointment needs a doctor 
