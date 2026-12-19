@@ -2,8 +2,8 @@
 #define DEPARTMENT_H
 #include <string>
 #include "Doctor.h"    // Department has Doctor
-#include "Nurse.h"    // Department had Nurses 
-#include "Patient.h"   // Patient take beds in the Department
+#include "Nurse.h"    // Department has Nurses 
+#include "Patient.h"   // Patients take beds in the Department
 using namespace std;
 
 class Department {
@@ -15,7 +15,7 @@ private:
   int doctorCount;    //how many doctors work in the dapartment
   int  nurseCount;    //how many nurses work in the department
 public:
-  Department(int department, string name, int totalBeds);
+  Department(int departmentId, string name, int totalBeds);
   ~Department();    // called automatically when the department is destroyed
   int getDepartmentId() const;
   string getName() const;
