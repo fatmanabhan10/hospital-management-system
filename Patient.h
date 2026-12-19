@@ -16,7 +16,7 @@ public:
 //Calls the Person constructor for the shared data
 //the diagnosis is unknown untill the doc exminis the patient 
 //not every patient is admited 
-    Patient(string name, int age, int id, string diagnosis="pending",string admissionDate="not admitted");
+    Patient(string name, int age, int id, string diagnosis,string admissionDate);
     ~Patient();
 //return the patient's diagnosis and admission date
     string getDiagnosis() const;
