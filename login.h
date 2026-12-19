@@ -4,8 +4,8 @@
 using namespace std;
 
 class Login {  // checks username + password
-puplic:
-  string authenticate(string username, string password) cost;    //returns role or None 
+public:
+  string authenticate(string username, string password) const;    //returns role or None 
 
 };
 #endif
