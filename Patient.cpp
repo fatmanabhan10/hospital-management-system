@@ -9,10 +9,13 @@ Patient::Patient(string name, int age, int id,
       diagnosis(diagnosis),
       admissionDate(admissionDate) {}
 
-Patient::~Patient() {}
+Patient::~Patient() {}  // destructor: nothing to delete
 
+// getters
 string Patient::getDiagnosis() const { return diagnosis; }
 string Patient::getAdmissionDate() const { return admissionDate; }
+
+// setters
 void Patient::setDiagnosis(string diagnosis) { this->diagnosis = diagnosis; }
 void Patient::setAdmissionDate(string admissionDate) { this->admissionDate = admissionDate; }
 
