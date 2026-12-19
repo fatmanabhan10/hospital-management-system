@@ -8,6 +8,8 @@ Nurse::Nurse(string n,int a,int i,string d,string s):
 //the nurse inherits from person(name,age,id)and initialize both attributes department with d and shift with s
 Person(n,a,i),department(d),shift(s){}
 
+Nurse::~Nurse(){}
+
 //reading the nurse's department
 string Nurse::getDepartment() const{
     return department;}
