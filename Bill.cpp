@@ -45,7 +45,7 @@ Bill Bill::operator+(const Bill& other) const {
 }
 //display;
 void Bill::displayInfo() const{
-    cout << "Patient"<<patientid<<",cost:"<<cost<<"OMR,";
+    cout << "Patient"<<patientid<<" ,cost:"<<cost<<"OMR, ";
       if ( paid)
             cout <<"paid"<<endl;
       else
