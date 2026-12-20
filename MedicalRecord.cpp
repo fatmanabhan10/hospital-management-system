@@ -58,6 +58,6 @@ void MedicalRecord::display() const {
     cout << "Diagnosis: " << diagnosis << endl;
     cout << "Treatment: " << treatment << endl;
     cout << "Notes: " << notes << endl;
-    cout << "Cost (OMR): " << costBaisa << endl;
+    cout << "Cost (OMR): " << costBaisa / 1000.0  << endl;
 
 }
