@@ -1,5 +1,5 @@
 #ifndef NURSE_H //if not defined we define
-#define NURSE_H
+#define NURSE_H //to prevent the file from being included more that once
 #include <string>
 #include "Person.h" //bcs the class Nurse inherits from Person
 using namespace std;
