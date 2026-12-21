@@ -4,7 +4,8 @@
 #include "Person.h" //bcs the class Nurse inherits from Person
 using namespace std;
 
-class Nurse : public Person {
+class Nurse: 
+public Person {
 private:
 //private bcs we can't access this info from outside the class
     string department, shift;
