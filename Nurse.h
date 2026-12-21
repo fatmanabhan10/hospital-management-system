@@ -11,9 +11,9 @@ private:
     string department, shift;
 
 public:
-    Nurse(string name, int age, int id, string department, string shift);
+    Nurse(string name, int age, int id, string department, string shift);//constuctor:initialize the info
     ~Nurse(); //destructor
-    string getDepartment() const;
+    string getDepartment() const;//functions
     string getShift() const;
 
  //overrides the virtual function inherited from Person
